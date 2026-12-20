@@ -1,53 +1,23 @@
-# Skill3D PRO
+# Skill3D — Image to 3D Starter Pipeline
 
-Portable AI-agent skill for converting a reference photo into a **genuine 3D model** using an image-to-3D inference engine and Blender cleanup/export.
-
-## Cross-platform use
-
-The core skill is in `skills/skill3d/SKILL.md`. It is platform-neutral and can be used with:
-
-- **Claude**: add the folder as a Claude Skill / project instruction according to the current Claude interface and supported skill packaging.
-- **ChatGPT**: upload `SKILL.md` or the repository ZIP as project knowledge/instructions, or use it in a custom GPT that supports file-based instructions and tools.
-- **Gemini**: attach `SKILL.md` to a Gem's instructions/knowledge or upload it in a conversation where file context is supported.
-- **Other agents**: load the Markdown file as their system/task skill.
-
-Exact installation UI and support for running shell code varies by platform and account. The file itself does not install a 3D engine or grant tool access.
-
-## Repository layout
-
-```text
-Skill3D-PRO/
-├── README.md
-├── LICENSE
-├── .gitignore
-├── skills/
-│   └── skill3d/
-│       └── SKILL.md
-├── scripts/
-│   └── blender_check.py
-└── docs/
-    └── WORKFLOW.md
-```
-
-## What it does
-
-1. Inspect photo and subject.
-2. Check runtime, GPU, Blender, and model prerequisites.
-3. Use an actual image-to-3D engine to generate mesh/texture data.
-4. Import and clean geometry in Blender.
-5. Export and validate GLB/OBJ/FBX/BLEND where supported.
-6. Report output and limitations honestly.
+This add-on provides a practical starter workflow for photo-to-3D using **TripoSR in Google Colab** and a Blender script for mesh processing/export.
 
 ## Important
+- This is a workflow starter, not a bundled AI model or guaranteed one-click production tool.
+- A single photo cannot reveal unseen sides accurately; hidden geometry is inferred.
+- Colab GPU availability, package versions, and model interfaces can change. The notebook may need updates if upstream dependencies change.
+- The Blender script processes an already-generated mesh; AI inference happens in Colab.
 
-- A single photo cannot reveal unseen sides accurately; multi-view references improve reconstruction.
-- This is a workflow skill, not an AI model, Blender installer, or bundled image-to-3D checkpoint.
-- To make an asset, the agent needs access to an image-to-3D engine/service and file execution tools. A text-only chat cannot independently run Blender or export a mesh.
-- Check licenses and hardware requirements for any chosen AI model or service.
+## Files
+- `colab/Skill3D_TripoSR_Colab.ipynb` — image-to-3D starter notebook.
+- `blender/blender_process.py` — imports a mesh, applies basic transforms/normals cleanup, and exports.
+- `docs/USAGE.md` — step-by-step instructions.
 
 ## Quick start
+1. Upload the notebook to Google Colab.
+2. Select GPU runtime if available and run cells in order.
+3. Upload a clear photo of one subject.
+4. Download the generated mesh.
+5. Run the Blender script or open the mesh in Blender to export GLB/OBJ/FBX/BLEND.
 
-1. Upload this repository to GitHub.
-2. Give `skills/skill3d/SKILL.md` to your AI agent as a skill/instruction file.
-3. Provide a reference photo and request a `.glb` model.
-4. Let the agent use available inference tools and Blender, then verify the actual output files.
+AI agents like Claude, ChatGPT, and Gemini can read and guide this repo, but need an execution environment (Colab/local computer) to actually run inference and Blender.
